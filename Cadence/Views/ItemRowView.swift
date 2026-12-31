@@ -71,7 +71,7 @@ struct ImportanceDots: View {
                     .frame(width: 4, height: 4)
             }
         }
-        .accessibilityLabel("Importance \(level) of 3")
+        .accessibilityLabel("Importance \(level) of 3: \(ImportanceLevel(rawValue: level)?.label ?? "")")
     }
 }
 

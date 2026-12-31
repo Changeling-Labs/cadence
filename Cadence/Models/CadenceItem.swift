@@ -37,6 +37,41 @@ final class CadenceItem {
     }
 }
 
+/// The three levels of `CadenceItem.importance`, with the words the UI uses
+/// for them. Importance is a visual marker only: it never affects sorting,
+/// due dates or completions.
+enum ImportanceLevel: Int, CaseIterable, Identifiable {
+    case nice = 1
+    case matters = 2
+    case important = 3
+
+    var id: Int { rawValue }
+
+    /// Short label for the segmented picker.
+    var label: String {
+        switch self {
+        case .nice: "Nice"
+        case .matters: "Matters"
+        case .important: "Important"
+        }
+    }
+
+    /// One-line meaning shown under the picker for the selected level.
+    var meaning: String {
+        switch self {
+        case .nice: "good to keep up; no harm if it slips"
+        case .matters: "you notice when it slips"
+        case .important: "worth protecting time for"
+        }
+    }
+}
+
+extension CadenceItem {
+    var importanceLevel: ImportanceLevel {
+        ImportanceLevel(rawValue: importance) ?? .nice
+    }
+}
+
 // MARK: - Scheduling
 
 extension CadenceItem {

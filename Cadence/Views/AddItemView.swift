@@ -15,6 +15,11 @@ struct AddItemView: View {
         name.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
+    private var selectedMeaning: String {
+        let level = ImportanceLevel(rawValue: importance) ?? .nice
+        return "\(level.rawValue) of 3 · \(level.label) — \(level.meaning)."
+    }
+
     private var tags: [String] {
         tagsText
             .split(separator: ",")
@@ -38,13 +43,19 @@ struct AddItemView: View {
 
                 Section {
                     Picker("Importance", selection: $importance) {
-                        ForEach(1...3, id: \.self) { level in
-                            Text("\(level)").tag(level)
+                        ForEach(ImportanceLevel.allCases) { level in
+                            Text(level.label).tag(level.rawValue)
                         }
                     }
                     .pickerStyle(.segmented)
+                    .accessibilityLabel("Importance")
+                } header: {
+                    Text("Importance")
                 } footer: {
-                    Text("Visual only. It never affects the sort order — you decide what matters on the day.")
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(selectedMeaning)
+                        Text("A visual marker only: it draws 1–3 dots beside the item's name. It never changes the sort order or due dates — you decide what matters on the day.")
+                    }
                 }
 
                 Section("Tags") {
