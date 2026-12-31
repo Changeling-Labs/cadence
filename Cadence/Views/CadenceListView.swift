@@ -7,6 +7,7 @@ struct CadenceListView: View {
 
     @AppStorage("sortMode") private var sortRaw: String = SortMode.gap.rawValue
     @State private var showingAdd = false
+    @State private var editingItem: CadenceItem?
     @State private var lastAction: DoneAction?
 
     enum SortMode: String, CaseIterable, Identifiable {
@@ -43,6 +44,12 @@ struct CadenceListView: View {
                     ForEach(sortedItems) { item in
                         ItemRowView(item: item) {
                             markDone(item)
+                        }
+                        .onLongPressGesture {
+                            editingItem = item
+                        }
+                        .accessibilityAction(named: "Edit") {
+                            editingItem = item
                         }
                         .swipeActions(edge: .trailing, allowsFullSwipe: true) {
                             Button(role: .destructive) {
@@ -96,9 +103,20 @@ struct CadenceListView: View {
                             ItemRowView(item: item) {
                                 markDone(item)
                             }
+                            .onLongPressGesture {
+                                editingItem = item
+                            }
+                            .accessibilityAction(named: "Edit") {
+                                editingItem = item
+                            }
                             .opacity(0.55)
                         }
                     }
+                }
+
+                Section {
+                } footer: {
+                    Text("Swipe left to finish, snooze or delete · Swipe right to pause · Touch and hold to edit.")
                 }
             }
             .listStyle(.plain)
@@ -133,7 +151,10 @@ struct CadenceListView: View {
                 }
             }
             .sheet(isPresented: $showingAdd) {
-                AddItemView()
+                ItemEditorView()
+            }
+            .sheet(item: $editingItem) { item in
+                ItemEditorView(item: item)
             }
             .alert("Add a note", isPresented: noteAlertBinding) {
                 TextField("What happened?", text: $noteDraft, axis: .vertical)
@@ -243,6 +264,11 @@ private struct DoneToast: View {
         .padding(.bottom, 8)
         .transition(.move(edge: .bottom).combined(with: .opacity))
         .onTapGesture(perform: onDismiss)
+        .task(id: action.id) {
+            try? await Task.sleep(for: .seconds(4))
+            guard !Task.isCancelled else { return }
+            onDismiss()
+        }
     }
 }
 

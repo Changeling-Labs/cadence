@@ -1,15 +1,30 @@
 import SwiftUI
 import SwiftData
 
-struct AddItemView: View {
+/// One form for both jobs: creating a new cadence item and editing an existing one.
+struct ItemEditorView: View {
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
 
-    @State private var name: String = ""
-    @State private var cadenceDays: Int = 21
-    @State private var lastDone: Date = .now
-    @State private var importance: Int = 2
-    @State private var tagsText: String = ""
+    /// The item being edited; `nil` means we're creating a new one.
+    let item: CadenceItem?
+
+    @State private var name: String
+    @State private var cadenceDays: Int
+    @State private var lastDone: Date
+    @State private var importance: Int
+    @State private var tagsText: String
+
+    init(item: CadenceItem? = nil) {
+        self.item = item
+        _name = State(initialValue: item?.name ?? "")
+        _cadenceDays = State(initialValue: item?.cadenceDays ?? 21)
+        _lastDone = State(initialValue: item?.lastDone ?? .now)
+        _importance = State(initialValue: item?.importance ?? 2)
+        _tagsText = State(initialValue: item?.tags.joined(separator: ", ") ?? "")
+    }
+
+    private var isEditing: Bool { item != nil }
 
     private var trimmedName: String {
         name.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -63,14 +78,14 @@ struct AddItemView: View {
                         .textInputAutocapitalization(.never)
                 }
             }
-            .navigationTitle("New item")
+            .navigationTitle(isEditing ? "Edit item" : "New item")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Add") { save() }
+                    Button(isEditing ? "Save" : "Add") { save() }
                         .disabled(trimmedName.isEmpty)
                 }
             }
@@ -78,19 +93,27 @@ struct AddItemView: View {
     }
 
     private func save() {
-        let item = CadenceItem(
-            name: trimmedName,
-            cadenceDays: cadenceDays,
-            lastDone: lastDone,
-            importance: importance,
-            tags: tags
-        )
-        context.insert(item)
+        if let item {
+            item.name = trimmedName
+            item.cadenceDays = max(1, cadenceDays)
+            item.lastDone = lastDone
+            item.importance = min(max(importance, 1), 3)
+            item.tags = tags
+        } else {
+            let item = CadenceItem(
+                name: trimmedName,
+                cadenceDays: cadenceDays,
+                lastDone: lastDone,
+                importance: importance,
+                tags: tags
+            )
+            context.insert(item)
+        }
         try? context.save()
         dismiss()
     }
 }
 
 #Preview {
-    AddItemView()
+    ItemEditorView()
 }
