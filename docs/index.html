@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cadence — keep up with the rhythms of everyday life</title>
+<meta name="description" content="A local-first iOS app for the things you mean to keep up with: haircuts, family calls, car maintenance. See what's due, overdue or slipping. No tracking.">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://changelinglabs.com/cadence/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cadence — keep up with the rhythms of everyday life">
+<meta property="og:description" content="A local-first iOS app for the things you mean to keep up with: haircuts, family calls, car maintenance. See what's due, overdue or slipping. No tracking.">
+<meta property="og:url" content="https://changelinglabs.com/cadence/">
+<meta property="og:image" content="https://changelinglabs.com/cadence/screenshot.png">
+<link rel="icon" href="https://changelinglabs.com/icons/icon-192.png">
+<link rel="apple-touch-icon" href="https://changelinglabs.com/icons/icon-192.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Cadence",
+  "url": "https://changelinglabs.com/cadence/",
+  "description": "A local-first iOS app for keeping up with the rhythms of everyday life — haircuts, family calls, car maintenance. No account, no network, no tracking.",
+  "applicationCategory": "ProductivityApplication",
+  "operatingSystem": "iOS 18+",
+  "isAccessibleForFree": true,
+  "license": "https://opensource.org/license/mit",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "Changeling Labs", "url": "https://changelinglabs.com/" }
+}
+</script>
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --ink: #111111;
+    --ink-soft: #3A3A3C;
+    --muted: #6E6E73;
+    --line: #E5E5EA;
+    --track: #F2F2F7;
+    --blue: #007AFF;
+    --orange: #F58220;
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 17px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 22px; }
+  a { color: var(--blue); }
+  a:focus-visible, summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+
+  .site-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0 8px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 1.35rem; letter-spacing: -0.02em; }
+  .brand-mark { width: 30px; height: 30px; border-radius: 8px; background: var(--ink); display: grid; place-items: center; gap: 3px; }
+  .brand-mark i { display: block; width: 3px; height: 12px; border-radius: 2px; background: var(--orange); }
+  .hdr-cta { text-decoration: none; font-weight: 600; font-size: 0.92rem; padding: 9px 15px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); }
+  .hdr-cta:hover { border-color: var(--ink); }
+
+  .hero { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 36px; align-items: center; padding: 40px 0 10px; }
+  @media (max-width: 820px) { .hero { grid-template-columns: 1fr; } .shot { max-width: 300px; margin: 0 auto; } }
+  .eyebrow { margin: 0; color: var(--orange); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; }
+  h1 { font-size: clamp(2.4rem, 6.8vw, 3.9rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.02; margin: 12px 0 16px; max-width: 15ch; }
+  .lede { font-size: clamp(1.06rem, 2.4vw, 1.24rem); color: var(--ink-soft); max-width: 38rem; margin: 0; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 12px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; padding: 13px 22px; border-radius: 999px; font-weight: 600; font-size: 0.97rem; text-decoration: none; border: 1.5px solid transparent; }
+  .btn-primary { background: var(--ink); color: #fff; }
+  .btn-primary:hover { background: #333; }
+  .btn-ghost { border-color: var(--line); color: var(--ink); }
+  .btn-ghost:hover { border-color: var(--ink); }
+  .fineprint { margin: 0; color: var(--muted); font-size: 0.86rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 22px 0 0; padding: 0; }
+  .chips li { padding: 5px 12px; border-radius: 999px; background: var(--track); color: var(--ink-soft); font-size: 0.82rem; white-space: nowrap; }
+
+  .shot { justify-self: center; width: 100%; max-width: 300px; }
+  .shot img { display: block; width: 100%; height: auto; border-radius: 34px; border: 8px solid #1c1c1e; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.45); background: #fff; }
+  .shot figcaption { margin-top: 10px; text-align: center; color: var(--muted); font-size: 0.8rem; }
+
+  section.block { padding-top: 52px; }
+  h2 { font-size: clamp(1.6rem, 4vw, 2.15rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.08; margin: 0 0 8px; }
+  .rule { width: 40px; height: 4px; border-radius: 2px; background: var(--orange); margin: 0 0 18px; }
+  section.block p { margin: 0 0 12px; color: var(--ink-soft); max-width: 46rem; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+  @media (max-width: 860px) { .grid3 { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .grid3 { grid-template-columns: 1fr; } }
+  .card { border: 1px solid var(--line); border-radius: 18px; padding: 18px; background: #fff; }
+  .card h3 { margin: 0 0 6px; font-size: 1.02rem; font-weight: 700; letter-spacing: -0.01em; }
+  .card p { margin: 0; font-size: 0.93rem; color: var(--muted); }
+  ol.steps { list-style: none; counter-reset: step; display: grid; gap: 18px; margin: 16px 0 0; padding: 0; }
+  ol.steps li { position: relative; padding-left: 48px; }
+  ol.steps li::before {
+    counter-increment: step; content: counter(step);
+    position: absolute; left: 0; top: 1px; width: 32px; height: 32px; border-radius: 50%;
+    background: var(--ink); color: #fff; font-weight: 700; font-size: 0.9rem; display: grid; place-items: center;
+  }
+  ol.steps h3 { margin: 0 0 3px; font-size: 1.04rem; font-weight: 700; }
+  ol.steps p { margin: 0; color: var(--muted); }
+  details { border: 1px solid var(--line); border-radius: 14px; padding: 0 16px; margin-bottom: 10px; background: #fff; }
+  summary { cursor: pointer; padding: 13px 0; font-weight: 600; }
+  details[open] summary { padding-bottom: 6px; }
+  details p { margin: 0 0 14px; font-size: 0.95rem; color: var(--muted); }
+  .edit-row { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 32px; align-items: center; margin-top: 18px; }
+  @media (max-width: 820px) { .edit-row { grid-template-columns: 1fr; } .edit-row .shot { max-width: 280px; } }
+  .cta-box { margin-top: 50px; border-radius: 24px; padding: 30px 28px; background: var(--track); }
+  .cta-box h2 { margin: 0 0 4px; }
+  .cta-box .cta-row { margin: 14px 0 0; }
+  footer { border-top: 1px solid var(--line); margin-top: 54px; padding: 20px 0 46px; color: var(--muted); font-size: 0.86rem; }
+  footer p { margin: 0 0 6px; }
+  footer a { color: var(--ink-soft); }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Cadence">
+      <span class="brand-mark" aria-hidden="true"><i></i></span>
+      Cadence
+    </a>
+    <a class="hdr-cta" href="https://github.com/Changeling-Labs/cadence" rel="noopener noreferrer">View on GitHub</a>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">iOS 18+ · SwiftUI · Local-first</p>
+        <h1 id="hero-title">The things you mean to keep up with.</h1>
+        <p class="lede">Cadence is a local-first iOS app for the things that never get a calendar invite: haircuts, family calls, car maintenance, the people you mean to see. Add something once with how often you want to do it — Cadence shows what's due, what's overdue and what's slipping.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/Changeling-Labs/cadence" rel="noopener noreferrer">View on GitHub</a>
+          <a class="btn btn-ghost" href="#how">How it works</a>
+        </div>
+        <p class="fineprint">In development — no App Store listing yet. Build it from source with Xcode 27 on iOS 18+.</p>
+        <ul class="chips" aria-label="Cadence at a glance">
+          <li>iPhone · iOS 18+</li>
+          <li>No account</li>
+          <li>No network</li>
+          <li>No tracking</li>
+          <li>Open source (MIT)</li>
+        </ul>
+      </div>
+      <figure class="shot">
+        <img src="screenshot.png" alt="Cadence on iPhone: the Gap list showing Dinner w/ Alex due in 2 days, Coffee w/ Sam, Haircut and other rhythms with day counters and progress bars." width="600" height="1300">
+        <figcaption>The list — Gap sort</figcaption>
+      </figure>
+    </section>
+
+    <section class="block" aria-labelledby="rhythm-title">
+      <h2 id="rhythm-title">A rhythm list, not a to-do list</h2>
+      <div class="rule" aria-hidden="true"></div>
+      <p>Most apps track what you have to do. Cadence tracks what you mean to keep up with. Each item is a rhythm: haircut every 21 days, call family every 21 days, oil change every 180 days. The list shows the whole-day gap to the next due date and how far through the rhythm you are — 138% means 38% past due.</p>
+    </section>
+
+    <section class="block" aria-labelledby="does-title">
+      <h2 id="does-title">What it does</h2>
+      <div class="rule" aria-hidden="true"></div>
+      <div class="grid3">
+        <article class="card">
+          <h3>Rhythms with a last-done date</h3>
+          <p>Each item has a cadence in days (<code>every 21d</code>) and a last done date. The list shows the whole-day gap to the next due date and the percentage of the rhythm elapsed.</p>
+        </article>
+        <article class="card">
+          <h3>Gap / Neglect sort</h3>
+          <p>Order by days remaining, or by the proportion of the rhythm elapsed.</p>
+        </article>
+        <article class="card">
+          <h3>Importance dots</h3>
+          <p>A 1–3 visual marker (Nice / Matters / Important). It is a marker only: it never changes sorting, due dates or reminders.</p>
+        </article>
+        <article class="card">
+          <h3>Done, snooze, pause</h3>
+          <p>Tap the circle to mark done; swipe left to finish, snooze 3 days or delete; swipe right to pause or resume; touch and hold a row to edit.</p>
+        </article>
+        <article class="card">
+          <h3>Undo toast</h3>
+          <p>Marking something done shows a toast with Note and Undo that clears itself after four seconds.</p>
+        </article>
+        <article class="card">
+          <h3>Local history</h3>
+          <p>Each completion is stored with an optional short note.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" id="how" aria-labelledby="how-title">
+      <h2 id="how-title">How it works</h2>
+      <div class="rule" aria-hidden="true"></div>
+      <ol class="steps">
+        <li>
+          <h3>Add something once</h3>
+          <p>Name it, give it a cadence in days and a last-done date, and pick how much it matters.</p>
+        </li>
+        <li>
+          <h3>Look at the list</h3>
+          <p>Gap sort shows the days until each thing is due; Neglect sort puts the most overdue proportion at the top.</p>
+        </li>
+        <li>
+          <h3>Tap when it's done</h3>
+          <p>Or snooze it 3 days, or pause it until life settles.</p>
+        </li>
+      </ol>
+      <div class="edit-row">
+        <figure class="shot">
+          <img src="edit.png" alt="Cadence's edit sheet: name, cadence, last done date and importance for a rhythm." width="600" height="1300">
+          <figcaption>Editing a rhythm</figcaption>
+        </figure>
+        <div>
+          <h2>Private by construction</h2>
+          <div class="rule" aria-hidden="true"></div>
+          <p>Everything stays on your iPhone in a local SwiftData store. No account, no analytics, no network requests. Built with SwiftUI and SwiftData, for iOS 18.0 and later.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <div class="rule" aria-hidden="true"></div>
+      <details>
+        <summary>Is Cadence on the App Store?</summary>
+        <p>Not yet — it's in development. You can build it from source today: open <code>Cadence.xcodeproj</code> in Xcode 27, pick the Cadence scheme and an iOS 18+ simulator or device, and run.</p>
+      </details>
+      <details>
+        <summary>Is it free?</summary>
+        <p>Yes — MIT-licensed, with the source on GitHub.</p>
+      </details>
+      <details>
+        <summary>Does it need an account or internet?</summary>
+        <p>No account and no network: the app makes no network requests at all.</p>
+      </details>
+      <details>
+        <summary>What does 138% mean?</summary>
+        <p>You're 38% past the rhythm. 100% is the due date; below 100% is time left, above it is overdue.</p>
+      </details>
+      <details>
+        <summary>What's the difference between Gap and Neglect sort?</summary>
+        <p>Gap sorts by days remaining until due. Neglect sorts by the proportion of each rhythm that has elapsed.</p>
+      </details>
+      <details>
+        <summary>Can I pause something?</summary>
+        <p>Yes — swipe right to pause or resume, or swipe left to snooze 3 days.</p>
+      </details>
+      <details>
+        <summary>Does it send reminders?</summary>
+        <p>Cadence doesn't send notifications; it's a list you check. Importance is a visual marker only and never changes sorting, due dates or reminders.</p>
+      </details>
+      <details>
+        <summary>Which iPhones does it run on?</summary>
+        <p>iOS 18.0 or later. Built with SwiftUI and SwiftData; Xcode 27 to build.</p>
+      </details>
+    </section>
+
+    <section aria-labelledby="cta-title">
+      <div class="cta-box">
+        <h2 id="cta-title">Read the code, build it in Xcode.</h2>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/Changeling-Labs/cadence" rel="noopener noreferrer">View on GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="https://changelinglabs.com/">More free, local-first apps from Changeling Labs</a></p>
+    <p><a href="https://changelinglabs.com/privacy.html">Privacy Policy</a></p>
+  </footer>
+</div>
+
+<script>
+  // Cookieless, aggregate analytics on the production domain only.
+  (function () {
+    var host = location.hostname;
+    if (host !== 'changelinglabs.com' && host !== 'www.changelinglabs.com') return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://gc.zgo.at/count.js';
+    s.setAttribute('data-goatcounter', 'https://changelinglabs.goatcounter.com/count');
+    s.setAttribute('data-goatcounter-settings', '{"allow_local":false}');
+    document.head.appendChild(s);
+  })();
+</script>
+</body>
+</html>

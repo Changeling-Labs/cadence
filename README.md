@@ -4,6 +4,8 @@ A local-first iOS app for keeping up with the rhythms of everyday life — hairc
 
 Built with SwiftUI and SwiftData. No account, no network, no tracking: everything stays on your iPhone.
 
+**Live page:** https://changelinglabs.com/cadence/ — served from `docs/` by GitHub Pages.
+
 ![Cadence list](docs/screenshot.png) ![Cadence edit sheet](docs/edit.png)
 
 ## What it does
